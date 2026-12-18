@@ -78,6 +78,8 @@ def record_worker_report(body: dict[str, Any]) -> dict[str, Any]:
         "winner_score": round(float(body.get("winner_score", 0.0) or 0.0), 2),
         "winner_gbr": round(float(body.get("winner_gbr", 0.0) or 0.0), 4),
         "winner_rf": round(float(body.get("winner_rf", 0.0) or 0.0), 3),
+        "coaching_pairs_certified": int(body.get("coaching_pairs_certified", 0) or 0),
+        "sealed_holdout_count": int(body.get("sealed_holdout_count", 0) or 0),
         "traces_saved_on_pod": int(body.get("traces_saved_on_pod", 0) or 0),
         "disk_mb": round(float(body.get("disk_mb", 0.0) or 0.0), 4),
         "openrouter_active": bool(body.get("openrouter_active", False)),
