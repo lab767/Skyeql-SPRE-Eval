@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SkyeQL SPRE Benchmark Hub - Game #13</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0d1524;
+    --panel2: #111c30;
+    --border: rgba(148, 163, 184, 0.22);
+    --lime: #b8ff3b;
+    --cyan: #38bdf8;
+    --gold: #ffc83d;
+    --rose: #fb7185;
+    --text: #eef4ff;
+    --muted: #94a3b8;
+    --mono: "Cascadia Mono", "Consolas", monospace;
+    --sans: "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); }
+  .suite-nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 9px 16px; background: #060910; border-bottom: 1px solid rgba(184,255,59,0.28); font-size: 12px; }
+  .suite-nav a { color: #dbe7ff; text-decoration: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 999px; }
+  .wrap { max-width: 1460px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+  .hero { background: radial-gradient(circle at 15% 10%, rgba(56,189,248,0.14), transparent 45%), var(--panel); border: 1px solid rgba(56,189,248,0.35); border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button, select, input { background: var(--panel2); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 7px 12px; font-family: var(--mono); font-size: 12px; cursor: pointer; }
+  button.primary { background: rgba(184,255,59,0.16); border-color: var(--lime); color: var(--lime); font-weight: 800; }
+  button.cyan { border-color: var(--cyan); color: var(--cyan); font-weight: 700; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .card-title { font-family: var(--mono); font-size: 12px; font-weight: 900; color: var(--cyan); letter-spacing: 0.05em; }
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 11.5px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid rgba(148,163,184,0.14); }
+  th { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+  .tel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+  .tel-box { background: #070b12; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-family: var(--mono); }
+  .tel-box .k { font-size: 10px; color: var(--muted); }
+  .tel-box .v { font-size: 16px; font-weight: 800; margin-top: 2px; color: var(--lime); }
+  pre { margin: 0; background: #060910; border: 1px solid var(--border); border-radius: 8px; padding: 10px; font-family: var(--mono); font-size: 11px; overflow-x: auto; white-space: pre-wrap; color: #cbd5e1; }
+  .pill { font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<nav class="suite-nav">
+  <span style="font-weight:900;color:var(--lime);letter-spacing:0.08em;">SKYEQL SUITE</span>
+  <a href="http://127.0.0.1:9090/websports">16-TV WebSports</a>
+  <a href="http://127.0.0.1:9090/pokedex">9. Pokedex 9</a>
+  <span class="pill" style="border-color:var(--lime);color:var(--lime);font-weight:800;">Game #13: SPRE Benchmark</span>
+  <span style="margin-left:auto;display:inline-flex;gap:8px;">
+    <a href="/api/dataset/export?split=prompt_only" style="border-color:var(--cyan);color:var(--cyan);">Export Blind Prompt-Only JSONL</a>
+    <a href="/api/dataset/export?split=full" style="border-color:var(--gold);color:var(--gold);">Export Full Passported JSONL</a>
+  </span>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div style="font-family:var(--mono);font-size:18px;font-weight:900;">SPRE: SEED-DROP, SEALED-INTERVAL &amp; RE-INTEGRATION EVAL</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px;">Measures ECR = Delta_I / Delta_Tokens, Ghost-Branch Ratio GBR (~0.75), Pivot PSR, Reintegration Fidelity RF, and Blind Zero-Leakage Prompt Hygiene.</div>
+    </div>
+    <div class="controls">
+      <select id="selTier">
+        <option value="T1">Tier 1: Fixed-T Naive Baseline</option>
+        <option value="T2">Tier 2: Entropy Checkpoint + Pivot</option>
+        <option value="T3" selected>Tier 3: Dynamic Elastic Re-Entry</option>
+      </select>
+      <select id="selSched">
+        <option value="fibonacci_expand" selected>Schedule: Fibonacci Expand (phi)</option>
+        <option value="log_expand">Schedule: Log Expand</option>
+        <option value="power_law_decay">Schedule: Power-Law Decay</option>
+      </select>
+      <input id="inpSeed" type="number" value="42019" style="width:95px;" />
+      <button class="primary" id="btnRun">Run SPRE Benchmark</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">3-SCHEDULE SHOOTOUT (RESOLVES CONTRADICTION IN HANDOFF)</div>
+      <table>
+        <thead><tr><th>Schedule</th><th>Score</th><th>GBR</th><th>RF</th><th>Stitch %</th><th>OOM</th></tr></thead>
+        <tbody id="shootoutBody"></tbody>
+      </table>
+      <div style="font-family:var(--mono);font-size:11px;color:var(--gold);" id="winnerNote">Loading...</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">BLIND PROMPT INSPECTOR (AUDITED ZERO LEAKAGE)</div>
+      <div style="font-size:11px;color:var(--muted);">Evaluated models ONLY see opaque <code>SKYEQL-EVAL-13-*</code> task ID and live window observables (zero mention of SPRE, Fibonacci, GBR, PSR, or pivot_turn).</div>
+      <pre id="blindPromptPre"></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <span class="card-title">10 TELEMETRY CHANNELS (LATEST RUN)</span>
+      <span class="pill" id="latestPassportPill" style="color:var(--gold);border-color:var(--gold);">PASS-SPRE</span>
+    </div>
+    <div class="tel-grid" id="telGrid"></div>
+  </div>
+
+  <div class="card" style="border-color:rgba(56,189,248,0.4);">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+      <div>
+        <div class="card-title">RUNPOD ZERO-PAT OFFLOAD HUB</div>
+        <div style="font-size:11px;color:var(--muted);">Saves bulky SHA-256 JSONL traces onto RunPod (/workspace/skyeql_spre_traces) and streams compact heartbeats here.</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="pill" id="rpPods">Pods: 0</span>
+        <span class="pill" id="rpRuns">Offloaded: 0</span>
+        <span class="pill" id="rpTraces">Traces: 0</span>
+        <button class="cyan" id="btnCopyRp">Copy Zero-PAT RunPod Command</button>
+      </div>
+    </div>
+    <pre id="rpCmdPre" style="color:var(--lime);"></pre>
+  </div>
+</div>
+
+<script>
+function clean(s) { return String(s == null ? "" : s).replace(/[\u2014\u2013]/g, "-"); }
+
+function renderState(d) {
+  const so = d.shootout || {};
+  const rows = so.comparison || [];
+  document.getElementById("shootoutBody").innerHTML = rows.map(r =>
+    `<tr><td style="color:${r.schedule === so.winner ? '#b8ff3b' : '#eef4ff'};font-weight:700;">${r.schedule}</td><td>${r.score}</td><td>${r.GBR}</td><td>${r.RF}</td><td>${r.reentry_overhead_pct}%</td><td>${r.oom_events}</td></tr>`
+  ).join("");
+  document.getElementById("winnerNote").textContent = `Shootout Winner: ${so.winner} (Score ${so.winner_score}) | Power-law decay pays high cold-storage stitch churn vs expanding intervals.`;
+
+  const run = d.latest_run || {};
+  document.getElementById("latestPassportPill").textContent = `${(run.skyeql_wrapper || {}).passport_id || "PASS-SPRE"} | ${run.tier} | Score ${run.score}`;
+  document.getElementById("blindPromptPre").textContent = JSON.stringify(run.sample_blind_prompt || {}, null, 2);
+
+  const tel = run.telemetry || {};
+  const keys = [
+    ["ECR (dI/dTok)", tel.ECR], ["MB_D (Drift)", tel.MB_D], ["CEW (Evidence)", tel.CEW],
+    ["PSR (Pivot Ratio)", tel.PSR], ["RF (Fidelity)", tel.RF], ["GBR (~0.75)", tel.GBR],
+    ["SED (Cog Debt)", tel.SED], ["LEG (Entropy dH)", tel.LEG], ["Seed Fid @ Drop", tel.seed_fidelity_at_drop],
+    ["Stitch Overhead %", tel.reentry_overhead_pct + "%"]
+  ];
+  document.getElementById("telGrid").innerHTML = keys.map(kv =>
+    `<div class="tel-box"><div class="k">${kv[0]}</div><div class="v">${kv[1]}</div></div>`
+  ).join("");
+
+  const wk = d.workers || {};
+  document.getElementById("rpPods").textContent = "Pods: " + (wk.workers_online || 0);
+  document.getElementById("rpRuns").textContent = "Offloaded: " + (wk.total_runs_offloaded || 0);
+  document.getElementById("rpTraces").textContent = "Traces: " + (wk.total_traces_on_pods || 0);
+}
+
+async function refresh() {
+  const r = await fetch("/api/state");
+  const d = await r.json();
+  renderState(d);
+}
+
+document.getElementById("btnRun").onclick = async () => {
+  const res = await fetch("/api/sim/run", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      tier: document.getElementById("selTier").value,
+      schedule: document.getElementById("selSched").value,
+      seed: Number(document.getElementById("inpSeed").value) || 42019,
+      turns: 40
+    })
+  });
+  const d = await res.json();
+  renderState({ latest_run: d.run, shootout: d.shootout, workers: {} });
+  refresh();
+};
+
+const rpCmd = `curl -sSL ${window.location.origin}/download/runpod_spre_worker.py -o /workspace/runpod_spre_worker.py && OPENROUTER_API_KEY="$OPENROUTER_API_KEY" python3 /workspace/runpod_spre_worker.py --hub-url ${window.location.origin} --worker-id runpod-spre-1 --mode auto`;
+document.getElementById("rpCmdPre").textContent = rpCmd;
+document.getElementById("btnCopyRp").onclick = async () => {
+  await navigator.clipboard.writeText(rpCmd);
+  document.getElementById("btnCopyRp").textContent = "Copied!";
+  setTimeout(() => { document.getElementById("btnCopyRp").textContent = "Copy Zero-PAT RunPod Command"; }, 1600);
+};
+
+refresh();
+setInterval(refresh, 8000);
+</script>
+</body>
+</html>
